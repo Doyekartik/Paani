@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta
+      name="theme-color"
+      content="#f3f5f8"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#10161e"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Paani" />
+    <meta
+      name="description"
+      content="Your personal jug and hydration journal"
+    />
+    <title>Paani · Daily journal</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/art/icon-180.png" />
+    <link rel="icon" href="/art/icon-192.png" />
+    <link rel="stylesheet" href="/paani.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="/today.html"
+          ><span class="appmark" data-i="waves"></span>Paani</a
+        >
+        <div class="profile">
+          <span>Kartik Doye</span><span class="avatar">KD</span>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="heading">
+        <div>
+          <p id="date"></p>
+          <h1 id="title">Today</h1>
+        </div>
+        <button class="minor" data-action="review">
+          <i data-i="moon"></i>Check-in
+        </button>
+      </section>
+      <div id="today">
+        <div class="cards">
+          <section class="intake">
+            <div class="hero-content">
+              <div class="tag"><i data-i="drop"></i>Fluid intake</div>
+              <p class="big"><strong id="intake">0</strong><span>ml</span></p>
+              <button class="goal" data-action="goal">
+                Daily goal <strong id="target">3,000 ml</strong
+                ><i data-i="edit"></i>
+              </button>
+            </div>
+            <div class="dial">
+              <svg viewBox="0 0 128 128" aria-hidden="true">
+                <circle class="ticks" cx="64" cy="64" r="60" pathLength="100" />
+                <circle class="ring-bg" cx="64" cy="64" r="51" />
+                <circle
+                  class="ring"
+                  id="progress"
+                  cx="64"
+                  cy="64"
+                  r="51"
+                  pathLength="100"
+                />
+              </svg>
+              <div
+                class="track"
+                role="progressbar"
+                aria-label="Daily goal reached"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <strong id="percent">0%</strong><span>of goal</span>
+              </div>
+            </div>
+          </section>
+          <section class="jug">
+            <div class="jug-top">
+              <div>
+                <div class="tag"><i data-i="jug"></i>My jug</div>
+                <h2 id="jug-state">Empty</h2>
+                <p>Vovin sipper · 2,200 ml</p>
+              </div>
+              <img
+                class="bottle"
+                src="/art/jug.png"
+                alt="Blue Vovin water jug"
+              />
+            </div>
+            <div id="jug-actions" class="jug-actions"></div>
+          </section>
+        </div>
+        <section class="quick panel">
+          <div class="panel-title">
+            <div>
+              <h2>Quick add</h2>
+              <p>Separate glasses and other drinks</p>
+            </div>
+          </div>
+          <div class="quickgrid">
+            <button data-action="glass200">
+              <i data-i="glass"></i><span>200 <small>ml</small></span></button
+            ><button data-action="glass300">
+              <i data-i="tall"></i><span>300 <small>ml</small></span></button
+            ><button data-action="custom">
+              <i data-i="sliders"></i><span>Custom</span>
+            </button>
+          </div>
+        </section>
+        <section class="panel activity">
+          <div class="panel-title"><h2>Today’s log</h2></div>
+          <p id="log-sub"></p>
+          <div id="log"></div>
+        </section>
+      </div>
+      <section id="history" hidden class="panel"></section>
+      <footer>
+        <button data-action="guide"><i data-i="info"></i>Hydration guide</button
+        ><button data-action="backup">
+          <i data-i="archive"></i>Journal backup
+        </button>
+      </footer>
+    </main>
+    <nav class="tabs" aria-label="Journal navigation">
+      <div>
+        <button data-page="today"><i data-i="drop"></i>Today</button
+        ><button data-page="history"><i data-i="history"></i>History</button
+        ><button data-action="settings"><i data-i="bell"></i>Reminders</button>
+      </div>
+    </nav>
+    <dialog id="modal">
+      <div class="modal-top">
+        <div class="handle"></div>
+        <button id="close" aria-label="Close dialog"><i data-i="x"></i></button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/paani.mjs"></script>
+  </body>
+</html>
