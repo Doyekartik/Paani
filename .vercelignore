@@ -1,0 +1,8 @@
+paani/
+releases/
+.qa/
+.env*
+!.env.example
+.git/
+node_modules/
+dist/

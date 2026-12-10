@@ -1,0 +1,11 @@
+node_modules/
+.env*
+!.env.example
+.vercel/
+dist/
+releases/
+.qa/
+paani/
+*.log
+.DS_Store
+Thumbs.db
