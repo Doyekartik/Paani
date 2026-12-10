@@ -1,14 +1,10 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "functions": {
-    "api/journal.js": {
-      "includeFiles": "server/journal.html"
-    }
-  },
   "rewrites": [
     {
       "source": "/",
@@ -64,3 +60,4 @@
     }
   ]
 }
+
